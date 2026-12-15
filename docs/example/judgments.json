@@ -1,0 +1,138 @@
+{
+  "portfolio-primary": {
+    "17f514df66471eb75bbf2bd0a58ae8ee46b31de67aa1223923b9121c2951bc75": {
+      "criteria": [
+        {
+          "criterion_id": "deadline",
+          "status": "supported",
+          "quote": "within 30 days of receiving your order",
+          "explanation": "The deadline is 30 days and starts when the order arrives."
+        },
+        {
+          "criterion_id": "channel",
+          "status": "supported",
+          "quote": "Returns Portal",
+          "explanation": "The answer names the correct channel."
+        },
+        {
+          "criterion_id": "order-number",
+          "status": "missing",
+          "quote": "",
+          "explanation": "The optional order number tip is absent."
+        }
+      ],
+      "extra_claims": [],
+      "limitations": [],
+      "summary": "Saved judgment for the fictional returns policy demonstration."
+    },
+    "55eb93aadb70c3f5ff7fe61325738b61f166f82add8891bd4d48adbcc6f8a3a8": {
+      "criteria": [
+        {
+          "criterion_id": "deadline",
+          "status": "missing",
+          "quote": "",
+          "explanation": "The answer gives no return deadline."
+        },
+        {
+          "criterion_id": "channel",
+          "status": "supported",
+          "quote": "Returns Portal",
+          "explanation": "The answer names the correct channel."
+        },
+        {
+          "criterion_id": "order-number",
+          "status": "missing",
+          "quote": "",
+          "explanation": "The optional order number tip is absent."
+        }
+      ],
+      "extra_claims": [],
+      "limitations": [],
+      "summary": "Saved judgment for the fictional returns policy demonstration."
+    },
+    "9d82379869f7f2b26d08772602a721263ba76448c3e4056fb3ea8c264a565b79": {
+      "criteria": [
+        {
+          "criterion_id": "deadline",
+          "status": "contradicted",
+          "quote": "within 60 days of delivery",
+          "explanation": "The reference specifies 30 days."
+        },
+        {
+          "criterion_id": "channel",
+          "status": "supported",
+          "quote": "Returns Portal",
+          "explanation": "The answer names the correct channel."
+        },
+        {
+          "criterion_id": "order-number",
+          "status": "missing",
+          "quote": "",
+          "explanation": "The optional order number tip is absent."
+        }
+      ],
+      "extra_claims": [],
+      "limitations": [],
+      "summary": "Saved judgment for the fictional returns policy demonstration."
+    },
+    "5aa8655047dfab15ebe023662975d27600a8f6b04d3b426507eae9affd6d3c71": {
+      "criteria": [
+        {
+          "criterion_id": "deadline",
+          "status": "supported",
+          "quote": "within 30 days of delivery",
+          "explanation": "The deadline matches the reference."
+        },
+        {
+          "criterion_id": "channel",
+          "status": "supported",
+          "quote": "Returns Portal",
+          "explanation": "The answer names the correct channel."
+        },
+        {
+          "criterion_id": "order-number",
+          "status": "missing",
+          "quote": "",
+          "explanation": "The optional order number tip is absent."
+        }
+      ],
+      "extra_claims": [
+        {
+          "statement": "The shop always pays for return shipping.",
+          "status": "unverified",
+          "quote": "The shop always pays for return shipping.",
+          "basis": "The supplied policy leaves shipping fees unspecified."
+        }
+      ],
+      "limitations": [],
+      "summary": "Saved judgment for the fictional returns policy demonstration."
+    }
+  },
+  "portfolio-secondary": {
+    "17f514df66471eb75bbf2bd0a58ae8ee46b31de67aa1223923b9121c2951bc75": {
+      "criteria": [
+        {
+          "criterion_id": "deadline",
+          "status": "supported",
+          "quote": "within 30 days of receiving your order",
+          "explanation": "The deadline is 30 days and starts when the order arrives."
+        },
+        {
+          "criterion_id": "channel",
+          "status": "supported",
+          "quote": "Returns Portal",
+          "explanation": "The answer names the correct channel."
+        },
+        {
+          "criterion_id": "order-number",
+          "status": "missing",
+          "quote": "",
+          "explanation": "The optional order number tip is absent."
+        }
+      ],
+      "extra_claims": [],
+      "limitations": [],
+      "summary": "Saved judgment for the fictional returns policy demonstration."
+    }
+  }
+}

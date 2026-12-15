@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ARE checks model answers against a rubric, records evidence and routes uncertain cases to human review.">
+  <title>ARE u correct? · Automatic Response Evaluation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header frame">
+    <a class="brand" href="#content">Automatic Response Evaluation</a>
+    <a href="https://github.com/wwwitkowski/are-you-correct">Source on GitHub</a>
+  </header>
+
+  <main id="content" class="frame">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">ARE u correct?</h1>
+        <p>ARE checks text answers against facts you put in a rubric. Each run produces a report and a queue for human review.</p>
+        <div class="actions">
+          <a class="primary-link" href="#workflow">See how ARE decides</a>
+          <a href="#local">Run the demo</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" class="section" aria-labelledby="workflow-title">
+      <h2 id="workflow-title">How ARE decides</h2>
+      <p class="section-description">A run in cascade mode with an approved rubric.</p>
+      <figure class="cascade" aria-labelledby="workflow-title">
+        <div class="flow-trunk">
+          <div class="flow-card">
+            <span class="flow-icon" aria-hidden="true">▤</span>
+            <strong>Answer + rubric</strong>
+          </div>
+          <div class="flow-arrow" aria-hidden="true"></div>
+          <div class="flow-card flow-judge">
+            <span class="flow-icon" aria-hidden="true">1</span>
+            <div><strong>First judge</strong><small>Check each criterion and record quoted evidence.</small></div>
+          </div>
+        </div>
+        <ul class="flow-routes flow-primary" aria-label="Routes after the first judge">
+          <li>
+            <p class="flow-condition">Error or required omission</p>
+            <div class="flow-card flow-flag">
+              <span class="flow-icon" aria-hidden="true">⚑</span>
+              <strong>Flag automatically</strong>
+            </div>
+          </li>
+          <li>
+            <p class="flow-condition">Uncertainty or failed check</p>
+            <div class="flow-card flow-human">
+              <span class="flow-icon flow-person" aria-hidden="true"></span>
+              <strong>Human review</strong>
+            </div>
+          </li>
+          <li>
+            <p class="flow-condition">First judge marks it correct</p>
+            <div class="flow-card flow-judge">
+              <span class="flow-icon" aria-hidden="true">2</span>
+              <div><strong>Second judge</strong><small>Check the same rubric without seeing the first verdict.</small></div>
+            </div>
+            <ul class="flow-routes" aria-label="Routes after the second judge">
+              <li>
+                <p class="flow-condition">Both mark it correct</p>
+                <div class="flow-card flow-accept">
+                  <span class="flow-icon" aria-hidden="true">✓</span>
+                  <strong>Accept automatically</strong>
+                </div>
+              </li>
+              <li>
+                <p class="flow-condition">Disagreement or failed check</p>
+                <div class="flow-card flow-human">
+                  <span class="flow-icon flow-person" aria-hidden="true"></span>
+                  <strong>Human review</strong>
+                </div>
+              </li>
+            </ul>
+          </li>
+        </ul>
+      </figure>
+      <p class="footnote">A sample of automatic decisions can also go to human audit.</p>
+    </section>
+
+    <section id="your-data" class="section" aria-labelledby="inputs-title">
+      <h2 id="inputs-title">Prepare your data</h2>
+      <div class="table-wrap">
+        <table aria-labelledby="inputs-title">
+          <thead>
+            <tr><th scope="col">File</th><th scope="col">Format</th><th scope="col">What goes in it</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><code>answers.jsonl</code></th><td>JSONL</td><td>One record per answer. Match its question ID to the rubric.</td></tr>
+            <tr><th scope="row"><code>rubrics.json</code></th><td>JSON</td><td>Questions, reference answers and versioned factual criteria.</td></tr>
+            <tr><th scope="row"><code>config.json</code></th><td>JSON</td><td>Judge models, evaluation strategy and request limits.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rubric-guide">
+        <h3>One criterion per fact</h3>
+        <dl class="rubric-grid">
+          <div><dt>Required</dt><dd>A fact the answer must include.</dd></div>
+          <div><dt>Optional</dt><dd>A useful detail whose absence is fine.</dd></div>
+          <div><dt>Accepted wording</dt><dd>Different phrases with the same meaning.</dd></div>
+          <div><dt>Source and scope</dt><dd>What the reference supports and where it stops.</dd></div>
+        </dl>
+        <p class="footnote">Record reviewer approval before automatic acceptance. Keep the rubric and judge settings fixed when comparing runs.</p>
+      </div>
+    </section>
+
+    <section id="use-cases" class="section" aria-labelledby="uses-title">
+      <h2 id="uses-title">Where ARE helps</h2>
+      <ul class="use-list">
+        <li><strong>Specialist benchmarks</strong><span>Compare models on the same questions about a manual or product catalogue.</span></li>
+        <li><strong>Regression checks</strong><span>See which facts change after a model or prompt update.</span></li>
+        <li><strong>Dataset review</strong><span>Send flagged examples to reviewers before using labels in a benchmark or training set.</span></li>
+      </ul>
+      <p class="footnote">ARE grew out of a study of factual accuracy in answers from popular language models. Measuring evaluator accuracy takes an independently labeled sample.</p>
+    </section>
+
+    <section id="local" class="section local-demo" aria-labelledby="local-title">
+      <div>
+        <h2 id="local-title">Run the offline demo</h2>
+        <p class="section-description">Use Python 3.11+ in an activated virtual environment. Run from the repository root.</p>
+      </div>
+      <div class="command-panel">
+        <button type="button" class="copy-commands" data-copy="local-commands" hidden>Copy commands</button>
+        <pre><code id="local-commands">python -m pip install .
+python scripts/demo.py --out runs/portfolio-demo</code></pre>
+        <p class="copy-feedback" role="status"></p>
+        <p class="report-path">Report <code>runs/portfolio-demo/report/report.html</code></p>
+      </div>
+    </section>
+
+    <section id="example" class="section example-section" aria-label="Worked example">
+      <details class="example-toggle">
+        <summary><span><strong>Worked example</strong><br><span class="example-subtitle">A fictional returns policy</span></span></summary>
+        <div class="example-content">
+          <div class="example-inputs">
+            <div>
+              <h3>Reference source</h3>
+              <blockquote>Start online returns in the Returns Portal within 30 days of delivery. Have your order number handy.</blockquote>
+              <p class="footnote">Fictional returns policy, version 1. Shipping fees are outside its scope.</p>
+            </div>
+            <div>
+              <h3>Question</h3>
+              <p class="question-text">How long do I have to return an online order, and where do I start?</p>
+              <a href="example/rubrics.json">View the rubric JSON</a>
+            </div>
+          </div>
+          <p>Four decisions from an offline run with saved judge responses.</p>
+          <div class="case-list">
+            <details name="answer-cases" data-case="complete" open>
+              <summary><span>Complete answer</span><strong class="outcome accepted">Auto-accept</strong></summary>
+              <div class="case-body">
+                <blockquote class="candidate">Start the return in the Returns Portal within 30 days of receiving your order.</blockquote>
+                <p>Both judges confirmed the deadline and the portal. The order number is optional.</p>
+              </div>
+            </details>
+            <details name="answer-cases" data-case="missing">
+              <summary><span>Missing deadline</span><strong class="outcome flagged">Auto-flag</strong></summary>
+              <div class="case-body">
+                <blockquote class="candidate">Start your return in the Returns Portal.</blockquote>
+                <p>The portal is correct. The required deadline is missing.</p>
+              </div>
+            </details>
+            <details name="answer-cases" data-case="wrong">
+              <summary><span>Incorrect deadline</span><strong class="outcome flagged">Auto-flag</strong></summary>
+              <div class="case-body">
+                <blockquote class="candidate">Start in the Returns Portal within 60 days of delivery.</blockquote>
+                <p>“within 60 days of delivery” contradicts the 30-day rule.</p>
+              </div>
+            </details>
+            <details name="answer-cases" data-case="uncertain">
+              <summary><span>Unsupported shipping claim</span><strong class="outcome review">Human review</strong></summary>
+              <div class="case-body">
+                <blockquote class="candidate">Start in the Returns Portal within 30 days of delivery. The shop always pays for return shipping.</blockquote>
+                <p>The rubric supports the deadline and the portal. A reviewer needs to check the shipping claim.</p>
+              </div>
+            </details>
+          </div>
+          <details class="example-files">
+            <summary>Run this example locally</summary>
+            <p>Install ARE and save all four files in an <code>example/</code> folder.</p>
+            <ul class="file-links" aria-label="Worked example files">
+              <li><a href="example/answers.jsonl" download>Answers JSONL</a></li>
+              <li><a href="example/rubrics.json" download>Rubric JSON</a></li>
+              <li><a href="example/judgments.json" download>Saved judgments</a></li>
+              <li><a href="example/config.json" download>Offline configuration</a></li>
+            </ul>
+            <div class="command-panel">
+              <button type="button" class="copy-commands" data-copy="example-commands" hidden>Copy command</button>
+              <pre><code id="example-commands">are evaluate --data example/answers.jsonl --rubrics example/rubrics.json --config example/config.json --out runs/returns-example</code></pre>
+              <p class="copy-feedback" role="status"></p>
+            </div>
+          </details>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <footer class="site-footer frame">ARE u correct?</footer>
+</body>
+</html>

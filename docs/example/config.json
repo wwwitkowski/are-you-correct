@@ -1,0 +1,18 @@
+{
+  "primary": {
+    "provider": "fixture",
+    "model": "portfolio-primary",
+    "fixture_path": "judgments.json"
+  },
+  "secondary": {
+    "provider": "fixture",
+    "model": "portfolio-secondary",
+    "fixture_path": "judgments.json"
+  },
+  "strategy": "cascade",
+  "budget": {
+    "max_calls": 0,
+    "max_reserved_tokens": 0
+  },
+  "cache_path": "runs/portfolio-returns-cache.sqlite"
+}

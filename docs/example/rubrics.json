@@ -1,0 +1,59 @@
+[
+  {
+    "question_id": "returns-1",
+    "question": "How long do I have to return an online order, and where do I start?",
+    "version": "demo-policy-v1",
+    "status": "approved",
+    "reference_answers": [
+      "Start the return in the Returns Portal within 30 days of delivery."
+    ],
+    "criteria": [
+      {
+        "id": "deadline",
+        "description": "The return request starts within 30 days of delivery.",
+        "required": true,
+        "source_ids": [
+          "demo-returns-policy-v1"
+        ]
+      },
+      {
+        "id": "channel",
+        "description": "Online returns start in the Returns Portal.",
+        "required": true,
+        "source_ids": [
+          "demo-returns-policy-v1"
+        ]
+      },
+      {
+        "id": "order-number",
+        "description": "Having the order number ready is useful.",
+        "required": false,
+        "source_ids": [
+          "demo-returns-policy-v1"
+        ]
+      }
+    ],
+    "accepted_variants": [
+      "Within 30 days of receiving the order means the same as within 30 days of delivery."
+    ],
+    "known_errors": [
+      "Counting from purchase instead of delivery, or offering a different deadline."
+    ],
+    "scope_notes": [
+      "The policy applies to online orders. It does not specify who pays for return shipping."
+    ],
+    "source_ids": [
+      "demo-returns-policy-v1"
+    ],
+    "blocking_issues": [],
+    "review_rules": [],
+    "approval": {
+      "reviewers": [
+        "demo-fixture-author"
+      ],
+      "approved_at": "2026-12-05T00:00:00Z",
+      "content_sha256": "43264a95494a36664abbddc5bce53c06bb0143f5e2eee21f802a20d1f8d459ec",
+      "note": "Approval for this fictional software demonstration."
+    }
+  }
+]
